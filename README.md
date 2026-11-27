@@ -15,7 +15,7 @@ npm install
 cp .env.example .env   # add GEMINI_API_KEY
 node --env-file=.env server.js
 ```
-Open http://localhost:3000
+Open https://airepuro.onrender.com/
 
 ## Test
 ```bash
