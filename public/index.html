@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>airePuro</title>
+  <meta name="description" content="Daily routines, indoor air tips and cleaner alternatives for your family during winter smog.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#form-title" data-i18n="skip">Skip to form</a>
+  <header class="top">
+    <p class="brand">airePuro</p>
+    <button id="lang-toggle" type="button" class="ghost" aria-label="Switch language to Hindi">हिन्दी</button>
+  </header>
+
+  <main>
+    <section class="intro">
+      <h1 data-i18n="headline">What is in the air your family breathes today?</h1>
+      <p data-i18n="sub">Tell us where you live and how your day runs. You get a plan for today with the effect of each choice spelled out.</p>
+    </section>
+
+    <form id="plan-form" novalidate aria-labelledby="form-title">
+      <h2 id="form-title" data-i18n="formTitle">Your details</h2>
+
+      <div class="field">
+        <label for="city" data-i18n="city">City</label>
+        <input id="city" name="city" type="text" autocomplete="address-level2" maxlength="80" required aria-describedby="city-hint city-error" placeholder="Kolkata">
+        <p id="city-hint" class="hint" data-i18n="cityHint">Just the city name.</p>
+        <p id="city-error" class="error" hidden></p>
+      </div>
+
+      <fieldset>
+        <legend data-i18n="who">Who lives with you?</legend>
+        <label class="check"><input type="checkbox" id="children"> <span data-i18n="children">Children</span></label>
+        <label class="check"><input type="checkbox" id="elderly"> <span data-i18n="elderly">Older adults</span></label>
+        <label class="check"><input type="checkbox" id="respiratory"> <span data-i18n="respiratory">Someone with asthma or breathing problems</span></label>
+      </fieldset>
+
+      <fieldset>
+        <legend data-i18n="homeLegend">Your home</legend>
+        <div class="row">
+          <div class="field">
+            <label for="homeType" data-i18n="homeType">Home type</label>
+            <select id="homeType">
+              <option value="apartment" data-i18n="apartment">Apartment</option>
+              <option value="house" data-i18n="house">House</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cooking" data-i18n="cooking">Cooking fuel</label>
+            <select id="cooking">
+              <option value="lpg">LPG / gas</option>
+              <option value="induction" data-i18n="induction">Induction / electric</option>
+              <option value="biomass" data-i18n="biomass">Wood / biomass</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="heating" data-i18n="heating">Winter heating</label>
+            <select id="heating">
+              <option value="none" data-i18n="noHeat">None</option>
+              <option value="electric" data-i18n="electric">Electric heater</option>
+              <option value="gas" data-i18n="gasHeat">Gas heater</option>
+              <option value="wood_coal" data-i18n="woodCoal">Wood / coal</option>
+            </select>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend data-i18n="commuteLegend">Your regular trip</legend>
+        <div class="row">
+          <div class="field">
+            <label for="mode" data-i18n="mode">How you travel now</label>
+            <select id="mode" class="modes"></select>
+          </div>
+          <div class="field">
+            <label for="altMode" data-i18n="altMode">Option to compare</label>
+            <select id="altMode" class="modes"></select>
+          </div>
+          <div class="field">
+            <label for="distance" data-i18n="distance">One-way distance (km)</label>
+            <input id="distance" type="number" inputmode="decimal" min="0" max="200" step="0.5" value="8">
+          </div>
+          <div class="field">
+            <label for="days" data-i18n="days">Days per week</label>
+            <input id="days" type="number" inputmode="numeric" min="0" max="7" step="1" value="5">
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="field">
+        <label for="notes" data-i18n="notes">Anything else we should know? (optional)</label>
+        <textarea id="notes" maxlength="300" rows="2"></textarea>
+      </div>
+
+      <button id="submit" type="submit" class="primary" data-i18n="submit">Get my plan</button>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+      <p id="form-error" class="error" role="alert" hidden></p>
+    </form>
+
+    <section id="results" tabindex="-1" aria-live="polite" aria-label="Your plan" hidden></section>
+  </main>
+
+  <footer>
+    <p data-i18n="footer">Air data from Open-Meteo (US AQI). CO2 figures are estimates. This is general guidance, not medical advice.</p>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
