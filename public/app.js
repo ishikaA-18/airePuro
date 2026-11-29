@@ -1,45 +1,4 @@
-'use strict';
-
-const MODES = ['car', 'two_wheeler', 'auto', 'bus', 'metro', 'cycle', 'walk'];
-
-const I18N = {
-  en: {
-    toggle: 'हिन्दी', toggleLabel: 'Switch language to Hindi', skip: 'Skip to form',
-    headline: 'What is in the air your family breathes today?',
-    sub: 'Tell us where you live and how your day runs. You get a plan for today with the effect of each choice spelled out.',
-    formTitle: 'Your details', city: 'City', cityHint: 'Just the city name.', who: 'Who lives with you?',
-    children: 'Children', elderly: 'Older adults', respiratory: 'Someone with asthma or breathing problems',
-    homeLegend: 'Your home', homeType: 'Home type', apartment: 'Apartment', house: 'House',
-    cooking: 'Cooking fuel', induction: 'Induction / electric', biomass: 'Wood / biomass',
-    heating: 'Winter heating', noHeat: 'None', electric: 'Electric heater', gasHeat: 'Gas heater', woodCoal: 'Wood / coal',
-    commuteLegend: 'Your regular trip', mode: 'How you travel now', altMode: 'Option to compare',
-    distance: 'One-way distance (km)', days: 'Days per week', notes: 'Anything else we should know? (optional)',
-    submit: 'Get my plan', loading: 'Checking the air and building your plan…',
-    footer: 'Air data from Open-Meteo (US AQI). CO2 figures are estimates. This is general guidance, not medical advice.',
-    cityRequired: 'Enter your city.', fallbackNote: 'Showing a standard plan (AI assistant unavailable right now).',
-    updated: 'Updated', impactLabel: 'Impact: ', pm25: 'PM2.5', pm10: 'PM10', aqiLabel: 'AQI',
-    networkError: 'Could not reach the server. Check your connection and try again.',
-    modes: { car: 'Car', two_wheeler: 'Two-wheeler', auto: 'Auto-rickshaw', bus: 'Bus', metro: 'Metro / train', cycle: 'Cycling', walk: 'Walking' },
-  },
-  hi: {
-    toggle: 'English', toggleLabel: 'भाषा अंग्रेज़ी में बदलें', skip: 'फ़ॉर्म पर जाएँ',
-    headline: 'आज आपके परिवार की हवा कैसी है?',
-    sub: 'बताइए आप कहाँ रहते हैं और आपका दिन कैसा चलता है। आपको आज की योजना मिलेगी, हर फ़ैसले के असर के साथ।',
-    formTitle: 'आपकी जानकारी', city: 'शहर', cityHint: 'सिर्फ़ शहर का नाम।', who: 'आपके साथ कौन रहता है?',
-    children: 'बच्चे', elderly: 'बुज़ुर्ग', respiratory: 'दमा या साँस की समस्या वाला कोई सदस्य',
-    homeLegend: 'आपका घर', homeType: 'घर का प्रकार', apartment: 'अपार्टमेंट', house: 'मकान',
-    cooking: 'खाना पकाने का ईंधन', induction: 'इंडक्शन / बिजली', biomass: 'लकड़ी / बायोमास',
-    heating: 'सर्दी में हीटिंग', noHeat: 'कोई नहीं', electric: 'इलेक्ट्रिक हीटर', gasHeat: 'गैस हीटर', woodCoal: 'लकड़ी / कोयला',
-    commuteLegend: 'आपकी रोज़ की यात्रा', mode: 'अभी कैसे जाते हैं', altMode: 'तुलना का विकल्प',
-    distance: 'एक तरफ़ की दूरी (किमी)', days: 'हफ़्ते में दिन', notes: 'और कुछ बताना चाहें? (वैकल्पिक)',
-    submit: 'मेरी योजना दिखाएँ', loading: 'हवा की जाँच हो रही है और योजना बन रही है…',
-    footer: 'वायु डेटा Open-Meteo (US AQI) से। CO2 आँकड़े अनुमान हैं। यह सामान्य सलाह है, चिकित्सकीय सलाह नहीं।',
-    cityRequired: 'अपना शहर लिखिए।', fallbackNote: 'सामान्य योजना दिखाई जा रही है (AI सहायक अभी उपलब्ध नहीं)।',
-    updated: 'अपडेट', impactLabel: 'असर: ', pm25: 'PM2.5', pm10: 'PM10', aqiLabel: 'AQI',
-    networkError: 'सर्वर से संपर्क नहीं हो सका। कनेक्शन जाँचकर फिर कोशिश करें।',
-    modes: { car: 'कार', two_wheeler: 'दोपहिया', auto: 'ऑटो', bus: 'बस', metro: 'मेट्रो / ट्रेन', cycle: 'साइकिल', walk: 'पैदल' },
-  },
-};
+import { MODES, I18N } from './i18n.js';
 
 let lang = 'en';
 const $ = (id) => document.getElementById(id);
@@ -164,7 +123,7 @@ async function submit(event) {
     } else {
       render(data);
     }
-  } catch (_err) {
+  } catch {
     setError(t.networkError);
   } finally {
     $('submit').disabled = false;

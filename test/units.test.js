@@ -68,6 +68,7 @@ test('validateInput rejects bad city, mode, distance and days', () => {
 test('validateInput trims notes and strips control characters', () => {
   const r = validateInput({ ...goodInput, notes: `hi\u0000\n${'x'.repeat(500)}` });
   assert.equal(r.value.notes.length, 300);
+  // eslint-disable-next-line no-control-regex
   assert.ok(!/[\u0000-\u001F]/.test(r.value.notes));
 });
 
